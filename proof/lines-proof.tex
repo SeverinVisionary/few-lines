@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Nine Lines for the Dodecahedron, Fifteen for the Icosahedron: The Complete Proof}
+\author{Hanyu Yang}
+\date{}
+\begin{document}
+\maketitle
+
+This is the complete proof for the paper ``Nine Lines Are Enough for the Dodecahedron, but the Icosahedron Needs Fifteen''. The paper has the history, the credits and an outline. This document can be read without it.
+
+In a \emph{drawing} the vertices are different points and the edges are straight segments. Two edges have nothing in common except a common end, and no vertex lies inside an edge. The drawing is \emph{on $k$ lines} if every edge lies on one of these $k$ lines. The edges on one line need not touch each other. We ask for the least~$k$. In the same way, planes \emph{carry} a drawing in space if every edge lies in one of them.
+
+\begin{theorem}\label{t:dode}
+The dodecahedron has a drawing in the plane on nine lines.
+\end{theorem}
+
+\begin{theorem}\label{t:ico}
+Every drawing of the icosahedron, in the plane or in space, needs at least 15 lines.
+\end{theorem}
+
+\begin{theorem}\label{t:planes}
+The least number of planes that carry a drawing of the complete graph $K_n$ in space is
+\begin{center}
+\begin{tabular}{lcccccc}\toprule
+$n$ & 8 & 9 & 10 & 11 & 12 & 13\\
+planes & 7 & 8 & 9 & 11 & 12 & 13\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\section{The dodecahedron on nine lines}\label{s:dode}
+
+\begin{figure}[t]
+\centering
+\input{fig_dodecahedron}
+\caption{The dodecahedron on nine lines. Left, all of it; right, the part in the middle, about four times as large. The picture shows the point $(x,y)$ of Table~\ref{tab:dode} at $x\,(1,0)+y\,(\frac12,\frac{\sqrt3}2)$.}\label{f:dode}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{r@{\quad}r@{${}={}$}l@{\qquad}l}\toprule
+line & \multicolumn{2}{c}{equation} & vertices on it, in order; a bar where there is no edge\\\midrule
+1 & $y$&$0$ & 1, 2, 9\\
+2 & $8y$&$x$ & 1, 20, 4, 3, 7, 8\\
+3 & $x$&$0$ & 1, 11, 10\\
+4 & $6x-2y$&$1$ & 20, 19, 18 $\mid$ 16, 15\\
+5 & $5x+2y$&$2$ & 4, 5, 18, 17 $\mid$ 14, 10\\
+6 & $x+y$&$1$ & 9, 10\\
+7 & $6x+4y$&$3$ & 2, 3 $\mid$ 6, 16, 17, 13\\
+8 & $7x+7y$&$4$ & 11, 12, 19 $\mid$ 5, 6, 7\\
+9 & $5x+9y$&$5$ & 12, 13, 14, 15, 8, 9\\\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{*{10}{c}}\toprule
+1&2&3&4&5&6&7&8&9&10\\[2pt]
+$0,0$&$\frac12,0$&$\frac6{13},\frac3{52}$&$\frac8{21},\frac1{21}$&$\frac27,\frac27$&$\frac5{14},\frac3{14}$&$\frac{32}{63},\frac4{63}$&$\frac{40}{49},\frac5{49}$&$1,0$&$0,1$\\\midrule
+11&12&13&14&15&16&17&18&19&20\\[2pt]
+$0,\frac47$&$\frac1{28},\frac{15}{28}$&$\frac7{34},\frac{15}{34}$&$\frac8{35},\frac37$&$\frac{19}{64},\frac{25}{64}$&$\frac5{18},\frac13$&$\frac14,\frac38$&$\frac3{11},\frac7{22}$&$\frac{15}{56},\frac{17}{56}$&$\frac4{23},\frac1{46}$\\\bottomrule
+\end{tabular}
+\caption{The nine lines, and the coordinates $x,y$ of the 20 vertices. The 30 edges join neighbours in the lists of the upper table.}\label{tab:dode}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{t:dode}]
+The drawing is in Figure~\ref{f:dode} and Table~\ref{tab:dode}. There are three things to check: each vertex lies on the lines where the table puts it; the edges do not meet except at common ends; and the 30 edges form the graph of the dodecahedron. The first is a short calculation with fractions. For the second we compare the edges in pairs in exact arithmetic. Then the third can be seen from the regions of the picture. There are twelve, the outer one included, and each has five edges:
+\begin{center}\small
+\begin{tabular}{llll}
+1, 2, 3, 4, 20 & 2, 3, 7, 8, 9 & 5, 6, 16, 17, 18 & 10, 11, 12, 13, 14\\
+1, 2, 9, 10, 11 & 3, 4, 5, 6, 7 & 6, 7, 8, 15, 16 & 12, 13, 17, 18, 19\\
+1, 11, 12, 19, 20 & 4, 5, 18, 19, 20 & 8, 9, 10, 14, 15 & 13, 14, 15, 16, 17
+\end{tabular}
+\end{center}
+Every vertex is in three of them, as on the dodecahedron. Two programs do all three checks (Section~\ref{s:prog}). For the third, one of them goes through these regions, and the other settles it by comparing the graph directly with that of the solid.
+\end{proof}
+
+The drawing has 13 segments, since lines 4, 5, 7 and 8 carry two each. This is the least possible number of segments~\cite{CDGGKW}.
+
+\paragraph{Why ten seemed necessary.} In a plane drawing of the dodecahedron, the outer region is bounded by a cycle of five edges. A cycle of ten edges runs around inside it, and a cycle of five edges is in the middle. Five edges connect the first cycle with the second, and five connect the second with the third. Scherm~\cite[Lemma~2.3]{Sch} argues as follows. Each cycle needs at least three lines. Of the five edges between two neighbouring cycles, at most three can lie on lines that are already used. So there must be at least one more line, and $3+3+3+1=10$.
+
+Two steps of this argument fail for our drawing. The outer cycle uses lines 1, 3 and~6, the cycle of ten uses lines 2, 4, 8 and~9, and the cycle in the middle uses lines 5, 7 and~8. So line~8 serves two cycles. And all ten edges between the cycles lie on lines of the cycles, not only three out of five each time.
+
+\section{The icosahedron in the plane}\label{s:plane}
+
+\begin{figure}[t]
+\centering
+\input{fig_icosahedron}
+\caption{The icosahedron on 15 lines. With the coordinates of Figure~\ref{f:dode} the vertices are $1\,(0,0)$, $2\,(1,0)$, $3\,(0,1)$, $4\,(\frac12,\frac3{10})$, $5\,(\frac16,\frac12)$, $6\,(\frac15,\frac35)$, $7\,(\frac18,\frac38)$, $8\,(\frac{13}{20},\frac3{20})$, $9\,(\frac2{13},\frac3{13})$, $10\,(\frac27,\frac37)$, $11\,(\frac29,\frac13)$, $12\,(\frac4{11},\frac3{11})$. The lines carry the vertices 1--2, 1--3, 3--2, 1--8, 6--2, 9--8, 3--5--11, 3--7--9, 6--4--8, 9--12--4, 5--10--4--2, 1--7--5--6, 3--6--10--12, 1--9--11--10 and 7--11--12--8--2, and the 30 edges join neighbours in these lists.}\label{f:ico}
+\end{figure}
+
+Suppose that the icosahedron has a drawing in the plane on 14 lines or fewer. If there are fewer, we add lines until there are 14, and number them. We shall describe the drawing by a list of yes-or-no statements, collect rules that these statements must obey, and see that the rules contradict each other. This way of working is well known for sets of points in the plane. The signs below form what is called an oriented matroid~\cite{BLS}, and Scheucher~\cite{Scheu} is one of many who gave such signs to a solver.
+
+For three vertices $a,b,c$ let $[abc]$ be $1$ if one turns left on the way from $a$ over $b$ to~$c$, $-1$ if one turns right, and $0$ if the three are on a line. Then $[abc]=[bca]=-[bac]$, so it is enough to know the turn for one order of each three vertices. The statements are ``$[abc]=1$'' and ``$[abc]=-1$'' for each three vertices in one fixed order, and ``edge $xy$ lies on line number~$l$'' for all edges and all~$l$.
+
+\begin{lemma}\label{l:faces}
+The vertices can be named, and the plane reflected if necessary, such that the turns along the 20 faces of the solid are as follows. The outer region of the drawing belongs to a fixed face $uvw$, and $[uvw]=-1$. Every other face, walked around in the direction that fits to its neighbours, has turn~$1$. Here the directions for two faces with a common edge fit if they follow this edge in opposite ways.
+\end{lemma}
+\begin{proof}
+The graph of the icosahedron is 3-connected: it stays in one piece when any two vertices are removed. By a theorem of Whitney~\cite{Whi} the regions of every drawing without crossings are then bounded by the same cycles of edges, here by the 20 triangles that are the faces of the solid. The symmetries of the solid carry each face to each other one, so we may choose the names such that the outer region belongs to $uvw$. Walk around every region with the region on the left. The two walks along an edge have opposite directions, so all walks fit. The walk around the outer region passes $u,v,w$ in this order or in the opposite order; in the second case we reflect the plane. A walk around one of the 19 bounded triangles is a left turn at each vertex. The walk around the outer region is a right turn at each vertex. No turn is~0, since two sides of a triangle on one line would overlap.
+\end{proof}
+
+\begin{lemma}\label{l:inside}
+Each of the other nine vertices $x$ is strictly inside the triangle $uvw$, so $[uvx]=[vwx]=[wux]=-1$.
+\end{lemma}
+\begin{proof}
+The outer region is bounded by the three edges $uv$, $vw$, $wu$, so nothing is outside the triangle. If $x$ were on one of its sides, it would lie inside an edge.
+\end{proof}
+
+\begin{lemma}\label{l:five}
+For any five vertices $a,b,c,d,e$, the three numbers
+\[
+[abc][ade],\qquad -[abd][ace],\qquad [abe][acd]
+\]
+are either all $0$, or one of them is $1$ and another one is $-1$.
+\end{lemma}
+\begin{proof}
+Let $\det(abc)$ be the determinant with the rows $(1,a)$, $(1,b)$, $(1,c)$. Its sign is $[abc]$. For all points in the plane we have the Grassmann--Pl\"ucker relation
+\[
+\det(abc)\det(ade)-\det(abd)\det(ace)+\det(abe)\det(acd)=0,
+\]
+and if three numbers add up to~0, they are all~0 or two of them have different signs.
+\end{proof}
+
+\begin{lemma}\label{l:lines}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Each edge lies on one of the 14 lines. If two edges lie on the same line, any three of their ends have turn~$0$.
+\item The twelve edges with an end in $\{u,v,w\}$ lie on twelve different lines. So we may number the lines such that these edges lie on the lines $1,\dots,12$, in an order of our choice.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is clear. (b) At $u$ all five edges lie in the angle of the triangle $uvw$, which is less than $180^\circ$. So no two of them are on one line. The same holds at $v$ and~$w$. If a line carries edges at two of these vertices, it contains both vertices, so it is a side of the triangle, and by the first part it carries only the edge between them. There are 3 sides and 3 more edges at each vertex, together $3+9=12$ edges.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:ico} for the plane]
+Written out for all vertices, edges and lines, the four lemmas and the fact that a turn has only one value give a list of about 1.8 million conditions of the form ``at least one of these statements is true'' or ``at least one of these is false'', or mixtures of both. These are clauses, and a list of clauses can be given to a SAT solver. It answers that no choice of true and false satisfies all conditions, and it writes down a proof of this. Hence the drawing does not exist.
+
+Most of the conditions are not needed. A list of 1,476 of them is contradictory already; it was found by leaving out conditions as long as the rest stayed contradictory:
+\begin{center}
+\begin{tabular}{lr}\toprule
+Lemma~\ref{l:faces}, a face & 19\\
+Lemma~\ref{l:inside}, a vertex inside & 24\\
+Lemma~\ref{l:five}, five vertices & 694\\
+Lemma~\ref{l:lines}(a), an edge is on one of the lines & 18\\
+Lemma~\ref{l:lines}(a), three ends on one line & 709\\
+Lemma~\ref{l:lines}(b), numbers of twelve lines & 12\\\bottomrule
+\end{tabular}
+\end{center}
+The proof that they contradict each other has 3,271 steps. In each step a new condition is derived from earlier ones by a simple rule, and the last step is the empty condition, which nothing satisfies. A program with about 7,000 characters checks everything: it reads each of the 1,476 conditions, decides by its meaning which lemma gives it, and repeats the 3,271 steps. This takes less than a second.
+\end{proof}
+
+A condition from Lemma~\ref{l:five} is a statement about some turns among five vertices. The program tries all values of the six turns in the lemma that would break the condition. It accepts the condition if, for some choice of~$a$, none of these values obeys the lemma.
+
+
+\section{The icosahedron in space}
+
+\begin{proof}[Proof of Theorem~\ref{t:ico} for space]
+Suppose that a drawing does not lie in one plane. Take the convex hull of the 12 vertices, the smallest convex solid that contains them, and let $h\ge4$ be the number of its own vertices. We call these the \emph{hull vertices}; a hull vertex is never inside a segment between two other vertices. The five edges at a hull vertex lie on five different lines. Otherwise two of them would overlap, or they would leave the hull vertex in opposite directions, and then the hull vertex would be inside the segment between two vertices. For the same reason a line contains at most two hull vertices.
+
+If $h\ge6$, there are at least $5h/2\ge15$ lines. If $h=5$, at most 10 pairs of hull vertices share a line, so there are at least $25-10=15$ lines.
+
+Let $h=4$. Then the hull is a tetrahedron with hull vertices $p_1,\dots,p_4$, and there are at least $20-6=14$ lines. This count is in the proof of Proposition~7(e) of~\cite{KRW}. We have to exclude equality. Suppose there are exactly 14 lines. Then every one of them passes through a hull vertex, and for each pair of hull vertices $p_i,p_j$ the line $p_ip_j$ carries an edge at $p_i$ and an edge at~$p_j$.
+
+Suppose that a vertex $x$ of the drawing lies inside the hull edge $p_1p_2$. The lines through $x$ that carry edges pass through a hull vertex, so they are among the lines $p_1p_2$, $p_3x$ and $p_4x$. The lines $p_3x$ and $p_4x$ leave the tetrahedron at~$x$, so each of them carries at most one edge at~$x$. The line $p_1p_2$ carries at most two. Together there are at most four edges at~$x$. But the icosahedron has five edges at each vertex. So no vertex lies inside $p_1p_2$, and the same holds for the other five edges of the hull.
+
+The edge at $p_i$ on the line $p_ip_j$ stays in the hull, so it goes towards~$p_j$. It cannot end before~$p_j$, since no vertex lies there. So it ends at~$p_j$. Hence every two of the four hull vertices are joined by an edge. But the icosahedron has no four vertices that are all joined to each other: the five neighbours of a vertex form a cycle, and a cycle of five contains no triangle.
+\end{proof}
+
+\section{Planes for all connections between points}\label{s:planes}
+
+Now $n$ points in space are given, and every two are connected by a segment. In a drawing no three points are on a line, since otherwise one of them would lie inside a connection. If four points are in a plane, then one of them is inside the triangle of the other three; otherwise they are the vertices of a convex quadrilateral, and its diagonals cross. No five points are in one plane, because the complete graph with five vertices has no drawing in the plane. So we have two facts, which are also in~\cite[Section~2.4]{CFLRVW}:
+\begin{itemize}[nosep]
+\item a plane contains at most four of the points;
+\item two planes have at most two of the points in common, since these lie on a line.
+\end{itemize}
+A set of planes carries the drawing if every two points are together on one of the planes.
+
+The next lemma is another form of a known fact~\cite{CFLRVW}: six points need more than three planes. We give a proof.
+
+\begin{lemma}\label{l:T}
+Let six of the points of a drawing form three pairs $P,Q,R$. It is not possible that each of $P\cup Q$, $P\cup R$ and $Q\cup R$ lies in a plane.
+\end{lemma}
+\begin{proof}
+The six points are not in one plane. So the lines through $P$, $Q$ and $R$ are not in one plane, but any two of them are. Hence all three are parallel or all three meet in one point~$O$. If they are parallel, the four points of $P\cup Q$ form a convex quadrilateral, which is impossible. If they meet in~$O$, then $O$ is none of the six points, because no three points are on a line. The four points $P\cup Q$ form a convex quadrilateral if $O$ is inside both segments $P$ and $Q$, and also if it is inside none of them. So $O$ is inside exactly one of the segments $P$ and~$Q$. In the same way it is inside exactly one of $P$ and~$R$, and exactly one of $Q$ and~$R$. This is impossible.
+\end{proof}
+
+\begin{proof}[Proof of the lower values in Theorem~\ref{t:planes}]
+A point has $n-1$ connections, and a plane through it carries at most three of them. So each point is on at least $\lceil (n-1)/3\rceil$ of the planes. Since each plane has at most four points, there are at least $n\lceil(n-1)/3\rceil/4$ planes, and we may round up. (This is Sch\"onheim's bound for coverings~\cite{Scho}.) For $n=11$, 12 and 13 the number is $n$, which proves these cases. For $n=8,9,10$ the count gives 6, 7 and 8, and we have to exclude equality.
+
+\emph{Eight points on six planes.} Each point is on at least three planes, and $8\cdot3=6\cdot4$. So each plane has exactly four points and each point is on exactly three planes. We look at the drawing from the side of the planes: each point is a set of three planes. For two planes $a,b$ let $m(ab)$ be the number of points on both. Then $m(ab)\le2$. By Lemma~\ref{l:T} the following is impossible:
+\begin{equation}\label{e:bad}
+m(ab)=m(ac)=m(bc)=2,\quad\text{and no point is on all three planes } a,b,c.
+\end{equation}
+Fix a plane $a$, and call the others $b,c,d,e,f$. Each of the four points on $a$ is on two more planes. We write it as an edge between these two. This gives four edges on the five planes $b,\dots,f$, perhaps with double edges, and at most two edges at each plane. So the edges form cycles and paths. Since there are five planes and only four edges, there is exactly one path, if a plane without edges also counts as a path. A double edge counts as a cycle of two. This gives five cases. In each case we look at the other four points. They are not on $a$. Each of them is on three of the planes $b,\dots,f$ and shares a plane with each of the four points on~$a$. We write $bcd$ for a point on the planes $b,c,d$.
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item \emph{A cycle $b,c,d,e$; no edge at $f$.} A point that shares a plane with $bc$, $cd$, $de$ and $eb$ is on $b$ and $d$, or on $c$ and $e$. At most two points are on both $b$ and $d$, and at most two on both $c$ and $e$. So $m(bd)=2$. Together with $m(ab)=m(ad)=2$ this is~\eqref{e:bad} for $a,b,d$, since $abd$ is not a point.
+\item \emph{Two double edges $bc$ and $de$; no edge at $f$.} The four points on $f$ are not on~$a$. So all four other points are on $f$, on one of $b,c$ and on one of $d,e$. Since $b$ and $c$ have two more points each, $m(bf)=m(cf)=2$. With $m(bc)=2$ this is~\eqref{e:bad} for $b,c,f$.
+\item \emph{A cycle $b,c,d$ and an edge $ef$.} Each of the other four points is on two of the planes $b,c,d$ and on one of $e,f$. But $m(bc)$, $m(cd)$ and $m(bd)$ are 1 already, so there are at most three such points. This is impossible.
+\item \emph{A double edge $bc$ and a path $e,d,f$.} Since $m(bc)=2$ already, each of the other four points is on exactly one of $b,c$, and on $d$ or on both $e$ and~$f$. Two of them are on $d$, because $d$ has two points on~$a$. The other two are on $e$ and $f$. Since $e$ and $f$ need three more points each, one of the two points on $d$ is on $e$ and one is on~$f$. So $m(de)=m(df)=m(ef)=2$, and $def$ is not a point. This is~\eqref{e:bad} for $d,e,f$.
+\item \emph{A path $b,c,d,e,f$.} The points on $a$ are $abc$, $acd$, $ade$, $aef$. Each other point shares a plane with all of them, so it is one of $bce$, $cde$, $cef$, $bde$, $cdf$, $bdf$. Let $n_1,\dots,n_6$ be the numbers of such points in this order. Together there are four points, three of them on $b$, two on $c$, two on $d$, two on $e$ and three on~$f$. The point that is not on $b$ gives $n_2+n_3+n_5=1$. The point that is not on $f$ gives $n_1+n_2+n_4=1$. The two points that are not on $d$ give $n_1+n_3=2$. So $n_1=n_3=1$ and $n_2=n_4=n_5=0$. The points $bce$ and $cef$ give $m(ce)=2$. Since $m(ac)=m(ae)=2$ and $ace$ is not a point, this is~\eqref{e:bad} for $a,c,e$.
+\end{enumerate}
+
+\emph{Nine points on seven planes.} Write down for each plane the list of its points, and add any other points to the shorter lists until each has four. The lists no longer describe the drawing, but every two points are still together on a list. Now there are 28 places. Each point is on at least three lists. So one point $w$ is on four lists and the others are on three. A point on three lists meets 9 others there, counted with repetition, and there are 8 others. So it meets exactly one point twice, and all others once. The point $w$ meets 12 points, counted with repetition, which is four more than the 8 others. No other point meets it three times, so there are four points $p_1,\dots,p_4$ that it meets twice. The other four points $s_1,\dots,s_4$ form two pairs that meet twice, say $s_1s_2$ and $s_3s_4$.
+
+Three lists do not contain~$w$. Each $p_i$ is on one of them and each $s_i$ is on two of them. If two points $s_i$ are missing on the same one of the three lists, they meet on the other two, so they are one of the two pairs. Hence each of the three lists misses at most two of the $s_i$, and together they miss four. So one of them misses exactly two. Say the list is $B$ and it misses $s_1$ and $s_2$. Then $B$ consists of $s_3$, $s_4$ and two of the $p_i$, say $p_1$ and~$p_2$. The point $s_1$ must meet $p_1$ and $p_2$. The only list with $p_1$ and without $w$ is~$B$. So $s_1$ meets $p_1$ on a list with $w$, and there is only one list with $s_1$ and~$w$. The same holds for~$p_2$. So this list is $w,s_1,p_1,p_2$. Now $p_1$ and $p_2$ meet twice, on this list and on~$B$. But the only point that $p_1$ meets twice is~$w$.
+
+\emph{Ten points on eight planes.} Again we complete the planes to lists of four points. There are 32 places, and each point is on at least three lists. A point on three lists meets each of the 9 others exactly once. One point on five lists would meet some point twice, but all the others are on three lists. So there are two points $x$ and $y$ on four lists each. They meet no other point twice. Since $x$ meets 12 points, counted with repetition, and there are 9 others, it meets $y$ four times. So the four lists of $x$ are $x,y,a_i,b_i$ with $i=1,\dots,4$, and $a_1,b_1,\dots,a_4,b_4$ are the other eight points. The remaining four lists consist of these eight points, and each contains one of $a_i,b_i$ for each~$i$. We may name them such that one list is $a_1a_2a_3a_4$. The point $a_1$ is on one more list, where it meets $b_2$, $b_3$ and~$b_4$. The point $a_2$ is on one more list, where it meets $b_1$, $b_3$ and~$b_4$. So $b_3$ and $b_4$ meet twice, which is a contradiction.
+\end{proof}
+
+\paragraph{What was known.} By Theorem~2.16 of~\cite{CFLRVW} the number of planes is at least the least number of sets of four that cover all pairs of the $n$ points. For $n=9,\dots,13$ this number is 8, 9, 11, 12 and 13 by results of Mills~\cite{Mil}; see also Table~2 of~\cite{GKP}. So the lower values for 9 to 13 points are not new, and the proofs above are here to keep the paper complete. For 8 points the number of sets of four is only~6. There the geometry is needed, and the lower value~7 is new.
+
+\begin{proof}[Proof of the upper values in Theorem~\ref{t:planes}]
+For 8 points take
+\[
+\begin{array}{llll}
+1\,(1,1,1)&2\,(3,2,1)&3\,(0,0,1)&4\,(2,3,1)\\
+5\,(0,3,2)&6\,(3,0,0)&7\,(3,3,0)&8\,(3,3,2)
+\end{array}
+\]
+and the seven planes through $1234$, $1356$, $1378$, $2678$, $4578$, $245$ and $246$. For 9 points take
+\[
+\begin{array}{lllll}
+1\,(0,5,0)&2\,(2,3,3)&3\,(5,3,5)&4\,(1,1,4)&5\,(2,4,6)\\
+6\,(2,0,2)&7\,(4,3,5)&8\,(0,0,4)&9\,(2,4,3)
+\end{array}
+\]
+and the eight planes through $1234$, $1579$, $2478$, $2569$, $3489$, $3567$, $4568$ and $168$. A drawing for 10 points on nine planes, also with integers, is in the archive. In each case one has to check that every two points are on a common plane, that four points which are in a plane have one of them inside the triangle of the others, and that no three points are on a line.
+
+For $n=11$, 12 and 13 the planes contain the points $i+D$ with $i=1,\dots,n$, where numbers are taken modulo $n$ and $D$ is $\{0,1,2,5\}$ for 11 points, $\{0,1,3,7\}$ for 12 and $\{0,1,3,9\}$ for 13. Every pair is in one of these sets, because every number from 1 to $n-1$ is a difference of two numbers of $D$, taken modulo~$n$. We know the points only approximately, and we have to show that exact ones exist. In our data, all coordinates except $n$ of them are integers. The other $n$ coordinates are rounded to 45 decimals. The next lemma shows that there are true values within $10^{-30}$ of the rounded ones for which all $n$ sets of four points are in planes. For every other set of four points the determinant in the lemma is larger, in absolute value, than any change that so small a movement can cause. (If all coordinates are at most $M$ in absolute value, before and after, and each of them moves by at most $\varrho$, then such a determinant changes by at most $72M^2\varrho$.) So these sets are not in a plane, and the signs of their determinants are known. No three points are on a line, because they would be in a plane with every fourth point. Whether a point is inside the triangle of three others in its plane can be read from the signs that these points have together with a point outside the plane. Indeed, let $d$ lie in the plane of $a,b,c$, let $e$ lie outside, and write $d=\alpha a+\beta b+\gamma c$ with $\alpha+\beta+\gamma=1$. If $a$, $b$ or $c$ is replaced by $d$, the determinant of $a,b,c,e$ is multiplied by $\alpha$, $\beta$ or $\gamma$. So $d$ is inside the triangle exactly if the sign stays the same in all three cases.
+\end{proof}
+
+\begin{lemma}\label{l:exist}
+Let $f_1,\dots,f_n$ be determinants of the form $\det\bigl((1,p_1),(1,p_2),(1,p_3),(1,p_4)\bigr)$ with four points of space. Let $n$ of the coordinates be unknowns $t_1,\dots,t_n$, and let the others be fixed. Let $c$ be a choice of the unknowns, $J$ the matrix of the derivatives of $f=(f_1,\dots,f_n)$ at~$c$, $C$ any $n\times n$ matrix, and $I$ the identity matrix. Suppose that $M$ is larger than all coordinates in absolute value, even if the unknowns are moved by up to $\varrho\le M$. If in each row $i$
+\[
+|(C f(c))_i|+\varrho\sum_j|(I-CJ)_{ij}|+96M\varrho^2\sum_j|C_{ij}|<\varrho,
+\]
+then $f(t)=0$ for some $t$ whose entries differ from those of $c$ by less than~$\varrho$.
+\end{lemma}
+\begin{proof}
+A determinant of this form is a sum of 24 terms, each up to sign a product of three coordinates of different points. If each coordinate moves by at most~$\varrho$, a product $xyz$ changes by its linear part and by an error of at most $3M\varrho^2+\varrho^3\le4M\varrho^2$. So $f_j(c+h)=f_j(c)+(Jh)_j+R_j$ with $|R_j|\le96M\varrho^2$ if all $|h_j|\le\varrho$. Consider $g(t)=t-Cf(t)$. For $t=c+h$ we get $g(t)-c=(I-CJ)h-Cf(c)-CR$, and by the assumption all entries are less than~$\varrho$ in absolute value. So $g$ maps the cube around $c$ with half side $\varrho$ into its interior, and by Brouwer's fixed point theorem it has a fixed point~$t$. Then $Cf(t)=0$. By the assumption the row sums of $|I-CJ|$ are less than~1. So $CJ$ is invertible, hence $C$ is invertible, and $f(t)=0$.
+\end{proof}
+
+The program that checks the drawings takes for $C$ a rounded inverse of~$J$, and does the rest in integer arithmetic.
+
+\section{Programs, and what has to be trusted}\label{s:prog}
+
+Programs, drawings and the proof of Section~\ref{s:plane} are public:
+\begin{center}
+\url{https://github.com/SeverinVisionary/few-lines}
+\end{center}
+One command repeats every check. It takes one to two minutes.
+
+\paragraph{How the results were found.} The nine-line drawing came from a search. A SAT solver found the order in which nine lines could meet, and a numerical program then moved the lines until the points were in this order. At the end we chose lines with small integer coefficients. The points for the planes were found in a similar way. For the icosahedron, CaDiCaL~\cite{cadical} was the solver, and drat-trim~\cite{drat} brought the proof to its final form. Nothing of this is needed for the proofs.
+
+\paragraph{Second programs.} Each check is done twice, by programs that share no code. The second program for the lines computes the crossing points, and recognises the solid by walking around the regions of the drawing. The second program for the planes proves the existence of the points for $n=11,12,13$ with interval arithmetic and the test of Krawczyk~\cite{Kra}. A second program writes down all conditions of Section~\ref{s:plane} and finds the 1,476 conditions among them. The proof with 3,271 steps is also accepted by cake\_lpr~\cite{cake}, a checker that is itself formally verified; the command uses it if it is installed.
+
+\paragraph{Tests.} The exact drawing on 15 lines, put into the conditions for 15 lines, satisfies all of them. Errors were planted on purpose in every file, of the kinds that fit it: a point moved, a decimal changed, a line or plane left out, two edges exchanged, a turn reversed, a step of the proof removed. The damaged conditions and proofs were given only to the first of the two programs for the icosahedron, the other damaged files to both programs that read them. All of them were refused.
+
+\paragraph{What has to be trusted.} The arguments in this paper, and one program for each of the checks.
+
+
+
+\section*{How this proof was made}
+
+The arguments, the programs and this text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. At the time of writing no person has checked the proof. The programs are public so that others can do so.
+
+
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{cadical} A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks and F. Pollitt, \emph{CaDiCaL 2.0}, in: Computer Aided Verification (CAV 2024), Lecture Notes in Computer Science, Springer, 2024, 133--152.
+\bibitem{BLS} A. Bj\"orner, M. Las Vergnas, B. Sturmfels, N. White and G. M. Ziegler, \emph{Oriented Matroids}, second edition, Cambridge University Press, 1999.
+\bibitem{CFLRVW} S. Chaplick, K. Fleszar, F. Lipp, A. Ravsky, O. Verbitsky and A. Wolff, \emph{Drawing graphs on few lines and few planes}, J. Comput. Geom. \textbf{11}(1) (2020), 433--475.
+\bibitem{CDGGKW} S. Cornelsen, G. Da Lozzo, L. Grilli, S. Gupta, J. Kratochv\'{\i}l and A. Wolff, \emph{The parametrized complexity of the segment number}, in: Graph Drawing and Network Visualization (GD 2023), Lecture Notes in Computer Science, Springer, 2023, 97--113; arXiv:2308.15416, Figure~1.
+\bibitem{GKP} D. M. Gordon, O. Patashnik and G. Kuperberg, \emph{New constructions for covering designs}, J. Combin. Des. \textbf{3} (1995), 269--284, Table~2.
+\bibitem{Kra} R. Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969), 187--201.
+\bibitem{KRW} M. Kryven, A. Ravsky and A. Wolff, \emph{Drawing graphs on few circles and few spheres}, J. Graph Algorithms Appl. \textbf{23}(2) (2019), 371--391; arXiv:1709.06965v3.
+\bibitem{Mil} W. H. Mills, \emph{On the covering of pairs by quadruples} I and II, J. Combin. Theory Ser.~A \textbf{13} (1972), 55--78, and \textbf{15} (1973), 138--166.
+\bibitem{Sch} U. Scherm, \emph{Minimale \"Uberdeckung von Knoten und Kanten in Graphen durch Geraden}, bachelor thesis, Universit\"at W\"urzburg, 2016.
+\bibitem{Scheu} M. Scheucher, \emph{Two disjoint 5-holes in point sets}, Comput. Geom. \textbf{91} (2020), 101670.
+\bibitem{Scho} J. Sch\"onheim, \emph{On coverings}, Pacific J. Math. \textbf{14} (1964), 1405--1411.
+\bibitem{cake} Y. K. Tan, M. J. H. Heule and M. O. Myreen, \emph{cake\_lpr: Verified propagation redundancy checking in CakeML}, in: Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in Computer Science, Springer, 2021, 223--241.
+\bibitem{drat} N. Wetzler, M. J. H. Heule and W. A. Hunt, Jr., \emph{DRAT-trim: Efficient checking and trimming using expressive clausal proofs}, in: Theory and Applications of Satisfiability Testing (SAT 2014), Lecture Notes in Computer Science, Springer, 2014, 422--429.
+\bibitem{Whi} H. Whitney, \emph{Congruent graphs and the connectivity of graphs}, Amer. J. Math. \textbf{54} (1932), 150--168.
+\end{thebibliography}
+\end{document}

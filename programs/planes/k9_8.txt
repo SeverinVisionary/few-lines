@@ -1,0 +1,18 @@
+# 9 points on 8 planes
+point 1 0 5 0
+point 2 2 3 3
+point 3 5 3 5
+point 4 1 1 4
+point 5 2 4 6
+point 6 2 0 2
+point 7 4 3 5
+point 8 0 0 4
+point 9 2 4 3
+plane 1 2 3 4
+plane 1 5 7 9
+plane 2 4 7 8
+plane 2 5 6 9
+plane 3 4 8 9
+plane 3 5 6 7
+plane 4 5 6 8
+plane 1 6 8

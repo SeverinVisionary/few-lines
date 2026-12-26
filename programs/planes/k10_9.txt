@@ -1,0 +1,20 @@
+# 10 points on 9 planes
+point 1 50 477 348140
+point 2 45 0 306800
+point 3 40 106 317135
+point 4 0 371 348140
+point 5 35 371 389480
+point 6 35 159 306800
+point 7 45 511 0
+point 8 45 371 348140
+point 9 47 477 245744
+point 10 45 371 678860
+plane 1 2 3 4
+plane 1 5 7 9
+plane 1 6 8 10
+plane 2 3 5 6
+plane 2 4 6 9
+plane 2 7 8 10
+plane 3 4 6 7
+plane 3 8 9 10
+plane 4 5 8 10

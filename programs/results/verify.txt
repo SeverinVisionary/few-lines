@@ -1,0 +1,65 @@
+-- the two drawings on few lines
+lines/dodecahedron_9.txt: dodecahedron, 20 points, 30 edges, 9 lines: OK
+lines/icosahedron_15.txt: icosahedron, 12 points, 30 edges, 15 lines: OK
+lines/dodecahedron_9.txt: dodecahedron, 9 lines: OK
+lines/icosahedron_15.txt: icosahedron, 15 lines: OK
+-- the drawings on few planes
+planes/k10_9.txt: 10 points, 9 planes, whole numbers: OK
+planes/k11_11.txt: 11 points, 11 planes, some coordinates rounded: OK
+planes/k12_12.txt: 12 points, 12 planes, some coordinates rounded: OK
+planes/k13_13.txt: 13 points, 13 planes, some coordinates rounded: OK
+planes/k8_7.txt: 8 points, 7 planes, whole numbers: OK
+planes/k9_8.txt: 9 points, 8 planes, whole numbers: OK
+planes/k10_9.txt: 10 points, 9 planes, 10 sets of four points in one plane: OK
+planes/k11_11.txt: 11 points, 11 planes, 11 sets of four points in one plane: OK
+planes/k12_12.txt: 12 points, 12 planes, 12 sets of four points in one plane: OK
+planes/k13_13.txt: 13 points, 13 planes, 13 sets of four points in one plane: OK
+planes/k8_7.txt: 8 points, 7 planes, 5 sets of four points in one plane: OK
+planes/k9_8.txt: 9 points, 8 planes, 7 sets of four points in one plane: OK
+all counts are those of the paper
+-- no drawing of the icosahedron in the plane on 14 lines
+1476 clauses: {'Lemma 1, a face': 19, 'Lemma 2, a corner inside': 24, 'Lemma 3, five corners': 694, 'Lemma 4(a), an edge is on a line': 18, 'Lemma 4(a), three ends on one line': 709, 'Lemma 4(b), numbers of twelve lines': 12}
+proof: 3271 steps, the empty clause is reached
+CORE OK
+1476 clauses of the core, all in the formula
+s VERIFIED UNSAT
+-- tests
+15 lines, true drawing: 6 renamings, failing clauses: 0
+one corner moved: failing clauses: 36
+five real points refused: 0 of 20000
+REAL DRAWINGS OK
+240 ways, 3 up to the names of the planes; without three such planes: 0
+dodecahedron_9, corner moved: refused 40 of 40
+dodecahedron_9, line missing: refused 18 of 18
+dodecahedron_9, edges exchanged: refused 18 of 18
+icosahedron_15, corner moved: refused 24 of 24
+icosahedron_15, line missing: refused 30 of 30
+icosahedron_15, edges exchanged: refused 12 of 12
+k8_7, point moved: refused 16 of 16
+k8_7, plane missing: refused 14 of 14
+k8_7, points exchanged: refused 6 of 6
+k8_7, wrong plane: refused 6 of 6
+k9_8, point moved: refused 18 of 18
+k9_8, plane missing: refused 16 of 16
+k9_8, points exchanged: refused 6 of 6
+k9_8, wrong plane: refused 6 of 6
+k10_9, point moved: refused 20 of 20
+k10_9, plane missing: refused 18 of 18
+k10_9, points exchanged: refused 6 of 6
+k10_9, wrong plane: refused 6 of 6
+k11_11, plane missing: refused 22 of 22
+k11_11, 20th decimal: refused 6 of 6
+k11_11, wrong plane: refused 6 of 6
+k12_12, plane missing: refused 24 of 24
+k12_12, 20th decimal: refused 6 of 6
+k12_12, wrong plane: refused 6 of 6
+k13_13, plane missing: refused 26 of 26
+k13_13, 20th decimal: refused 6 of 6
+k13_13, wrong plane: refused 6 of 6
+core, turn of a face or an inner corner reversed: refused 43 of 43
+core, line number changed in a clause: refused 709 of 709
+core, a line number given to two edges: refused 11 of 11
+proof, a step missing: refused 41 of 41
+proof, a hint missing: refused 40 of 40
+DAMAGED FILES ALL REFUSED
+ALL OK

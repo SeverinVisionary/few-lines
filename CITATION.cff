@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Nine Lines for the Dodecahedron, Fifteen for the Icosahedron: complete proof and programs"
+message: "If you use this work, please cite it as below."
+type: dataset
+version: "1.0"
+authors:
+  - given-names: Hanyu
+    family-names: Yang
+    orcid: "https://orcid.org/0009-0005-0419-4070"
+abstract: >-
+  The dodecahedron has a crossing-free straight-line drawing on nine lines, and the icosahedron needs fifteen. The complete graph on n points has crossing-free straight-line drawings in space on 7, 8, 9, 11, 12 and 13 planes for n = 8 to 13, and on no fewer. The arguments, the programs and the text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. No person has checked the proof. It has not been peer reviewed.
+keywords:
+  - graph drawing
+  - line cover number
+  - dodecahedron
+  - icosahedron
+license:
+  - CC-BY-4.0
+  - MIT
